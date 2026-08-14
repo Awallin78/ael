@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special for Ael ✨</title>
+  <style>
+    :root{
+      --y1: #fff9c4;
+      --y2: #fff59d;
+      --y3: #ffe082;
+      --accent: #ffb300;
+      --muted: #5d3a00;
+      --glass: rgba(255,255,255,0.82);
+    }
+
+    *{box-sizing:border-box}
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+
+      background-color: var(--y2);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,235,59,0.12) 0 12%, transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(255,193,7,0.08) 0 18%, transparent 40%),
+        linear-gradient(180deg, var(--y1) 0%, var(--y2) 40%, var(--y3) 100%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 6px);
+      background-blend-mode: overlay, overlay, normal, normal;
+    }
+
+    /* warm glowing sun */
+    .sun{
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      left: -80px;
+      top: -120px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,235,59,0.35), rgba(255,193,7,0.12) 40%, transparent 60%);
+      filter: blur(20px);
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+
+    .card {
+      background: var(--glass);
+      padding: 32px;
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(255,183,77,0.12), 0 6px 18px rgba(0,0,0,0.06);
+      text-align: center;
+      max-width: 480px;
+      width: 92%;
+      position: relative;
+      z-index: 3;
+      border: 1px solid rgba(255,193,7,0.12);
+      overflow: visible;
+    }
+
+    h1 { color: var(--muted); font-size: 26px; margin: 0 0 8px 0; letter-spacing: 0.2px }
+    p { color: #5b4632; font-size: 15px; line-height: 1.6; margin: 0 }
+
+    .btns { margin-top: 22px; display: flex; justify-content: center; gap: 14px; align-items: center; position: relative; }
+    button {
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    #yesBtn { background: linear-gradient(90deg,var(--accent), #ffb74d); color: #4b2b00; box-shadow: 0 8px 24px rgba(255,167,38,0.18); }
+    #yesBtn:hover{ transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,167,38,0.22); }
+
+    #noBtn { background: rgba(255,255,255,0.6); color: #6b4f00; position: absolute; right: 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    #noBtn:hover{ transform: translateY(-2px) rotate(-2deg); }
+
+    /* responsive */
+    @media (max-width:420px){
+      .sun{width:240px;height:240px;left:-120px;top:-80px}
+      .card{padding:22px}
+      h1{font-size:20px}
+    }
+    /* decorative animated flowers */
+    .flowers{position:absolute;inset:0;pointer-events:none;z-index:2}
+    .flower{position:absolute;width:var(--size,100px);height:var(--size,100px);transform-origin:center;animation:float var(--dur,6s) ease-in-out infinite;opacity:0.98;filter:drop-shadow(0 8px 18px rgba(91,70,50,0.12))}
+    .flower svg{width:100%;height:100%;display:block}
+    .flower .petal{fill:var(--petal,#FFD54F);stroke:var(--stroke,#6b4f00);stroke-width:1.6}
+    .flower .center{fill:var(--center,#FFB300);stroke:var(--stroke,#6b4f00);stroke-width:0.8}
+
+    @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* slight horizontal drift for variety */
+    @keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(8px)}100%{transform:translateX(0)}}
+
+    /* subtle randomized offsets using nth-child so flowers feel organic */
+    .flowers .flower:nth-child(1){--size:130px;left:6%;top:12%;--dur:6.8s}
+    .flowers .flower:nth-child(2){--size:90px;left:78%;top:18%;--dur:5.2s}
+    .flowers .flower:nth-child(3){--size:70px;left:22%;top:72%;--dur:7.6s}
+    .flowers .flower:nth-child(4){--size:110px;left:62%;top:62%;--dur:6.4s}
+    .flowers .flower:nth-child(5){--size:56px;left:44%;top:20%;--dur:5.8s}
+    .flowers .flower:nth-child(6){--size:84px;left:86%;top:72%;--dur:8.2s}
+
+    /* ensure card stays readable above decorations */
+    .card{position:relative;z-index:3}
+    /* cute header avatar + badge */
+    .card .header{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:12px}
+    .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#fff176,#ffd54f);display:flex;align-items:center;justify-content:center;font-weight:700;color:#5b3a00;font-size:22px;border:2px solid rgba(255,193,7,0.12);box-shadow:0 6px 18px rgba(255,193,7,0.12)}
+    .badge{background:linear-gradient(90deg,#fff176,#ffb74d);color:#5b3a00;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(255,183,77,0.08)}
+
+    /* floating hearts for extra cuteness */
+    .hearts{position:absolute;inset:0;pointer-events:none;z-index:1}
+    .heart{position:absolute;width:var(--size,28px);height:var(--size,28px);left:var(--x,50%);bottom:-40px;transform:translateX(-50%) scale(1);opacity:0;animation:rise var(--dur,4s) linear infinite;filter:drop-shadow(0 8px 18px rgba(91,70,50,0.08))}
+    .heart svg{width:100%;height:100%;display:block}
+    @keyframes rise{0%{transform:translateY(0) scale(0.9);opacity:0}10%{opacity:1}50%{opacity:0.95}100%{transform:translateY(-340px) scale(1.05);opacity:0}}
+
+    /* sparkles */
+    .sparkle{position:absolute;width:8px;height:8px;border-radius:2px;background:linear-gradient(90deg,#fff,#ffe082);opacity:0.9;filter:blur(.2px);animation:twinkle 2.6s linear infinite}
+    @keyframes twinkle{0%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}100%{opacity:.25;transform:scale(.7)}}
+
+    /* photo heart */
+    svg.photo-heart{cursor:pointer;z-index:4;display:block;transition:transform .12s}
+    svg.photo-heart .heart-outline{fill:none;stroke:rgba(91,70,50,0.18);stroke-width:2}
+    .photo-heart:hover{transform:scale(1.05)}
+    .pulse{animation:beat 1s ease-in-out}
+    @keyframes beat{0%{transform:scale(1)}30%{transform:scale(1.08)}60%{transform:scale(0.98)}100%{transform:scale(1)}}
+    /* multiple hearts layout and ascend animation */
+    .photo-hearts{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+    .photo-heart{position:absolute;width:140px;height:140px;animation:ascend var(--dur,6s) linear infinite;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 8px 16px rgba(91,70,50,0.15))}
+    .photo-heart:nth-child(1){left:-90px;top:20%;--dur:6.6s}
+    .photo-heart:nth-child(2){right:-90px;top:20%;--dur:5.2s}
+    .photo-heart:nth-child(3){left:50%;bottom:-80px;transform:translateX(-50%);--dur:7.4s}
+    .photo-heart:nth-child(4){left:-70px;top:65%;--dur:6.2s}
+    .photo-heart:nth-child(5){right:-70px;top:65%;--dur:8.0s}
+    @keyframes ascend{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-280px);opacity:0}}
+    .particle{font-family: 'Poppins', system-ui, sans-serif;will-change:transform,opacity;mix-blend-mode:normal}
+  </style>
+</head>
+<body>
+
+  <div class="sun" aria-hidden="true"></div>
+
+  <div class="flowers" aria-hidden="true">
+    <div class="flower" style="--petal:#FFF176;--center:#FFB300;--stroke:#6b4f00;">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <ellipse cx="50" cy="22" rx="10" ry="18" class="petal"/>
+          <ellipse cx="50" cy="22" rx="10" ry="18" class="petal" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="22" rx="10" ry="18" class="petal" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="22" rx="10" ry="18" class="petal" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="22" rx="10" ry="18" class="petal" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="22" rx="10" ry="18" class="petal" transform="rotate(300 50 50)"/>
+          <circle cx="50" cy="50" r="9" class="center"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="--petal:#FFD54F;--center:#FFB300;--stroke:#5b3a00;--size:90px;--dur:5.2s">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(45 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(90 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(135 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(225 50 50)"/>
+          <circle cx="50" cy="50" r="8" class="center"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="--petal:#FFF59D;--center:#FFB300;--stroke:#6b4f00;--size:70px;--dur:7.6s">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <ellipse cx="50" cy="22" rx="7" ry="13" class="petal"/>
+          <ellipse cx="50" cy="22" rx="7" ry="13" class="petal" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="22" rx="7" ry="13" class="petal" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="22" rx="7" ry="13" class="petal" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="22" rx="7" ry="13" class="petal" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="22" rx="7" ry="13" class="petal" transform="rotate(300 50 50)"/>
+          <circle cx="50" cy="50" r="6" class="center"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="--petal:#FFE082;--center:#FFB300;--stroke:#6b4f00;--size:110px;--dur:6.4s">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <ellipse cx="50" cy="22" rx="11" ry="19" class="petal"/>
+          <ellipse cx="50" cy="22" rx="11" ry="19" class="petal" transform="rotate(72 50 50)"/>
+          <ellipse cx="50" cy="22" rx="11" ry="19" class="petal" transform="rotate(144 50 50)"/>
+          <ellipse cx="50" cy="22" rx="11" ry="19" class="petal" transform="rotate(216 50 50)"/>
+          <ellipse cx="50" cy="22" rx="11" ry="19" class="petal" transform="rotate(288 50 50)"/>
+          <circle cx="50" cy="50" r="10" class="center"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="--petal:#FFF8E1;--center:#FFC107;--stroke:#6b4f00;--size:56px;--dur:5.8s">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <ellipse cx="50" cy="22" rx="6" ry="11" class="petal"/>
+          <ellipse cx="50" cy="22" rx="6" ry="11" class="petal" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="22" rx="6" ry="11" class="petal" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="22" rx="6" ry="11" class="petal" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="22" rx="6" ry="11" class="petal" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="22" rx="6" ry="11" class="petal" transform="rotate(300 50 50)"/>
+          <circle cx="50" cy="50" r="5" class="center"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="--petal:#FFD740;--center:#FFB300;--stroke:#5b3a00;--size:84px;--dur:8.2s">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(45 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(90 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(135 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="22" rx="9" ry="16" class="petal" transform="rotate(225 50 50)"/>
+          <circle cx="50" cy="50" r="8" class="center"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hearts" aria-hidden="true">
+    <div class="heart" style="--x:8%;--size:36px;--dur:5.6s">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-7-4.35-9-6.5C-0.5 11 3 6 8 6c2.5 0 3.5 1.5 4 2 .5-.5 1.5-2 4-2 5 0 8.5 5 5 8.5C19 16.7 12 21 12 21z" fill="#FFCDD2" stroke="#b55" stroke-width=".6"/>
+      </svg>
+    </div>
+    <div class="heart" style="--x:24%;--size:28px;--dur:4.2s">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-7-4.35-9-6.5C-0.5 11 3 6 8 6c2.5 0 3.5 1.5 4 2 .5-.5 1.5-2 4-2 5 0 8.5 5 5 8.5C19 16.7 12 21 12 21z" fill="#FFD180" stroke="#b86a00" stroke-width=".6"/>
+      </svg>
+    </div>
+    <div class="heart" style="--x:52%;--size:22px;--dur:3.8s">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-7-4.35-9-6.5C-0.5 11 3 6 8 6c2.5 0 3.5 1.5 4 2 .5-.5 1.5-2 4-2 5 0 8.5 5 5 8.5C19 16.7 12 21 12 21z" fill="#FFF59D" stroke="#8c6b00" stroke-width=".5"/>
+      </svg>
+    </div>
+    <div class="heart" style="--x:76%;--size:30px;--dur:6.4s">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-7-4.35-9-6.5C-0.5 11 3 6 8 6c2.5 0 3.5 1.5 4 2 .5-.5 1.5-2 4-2 5 0 8.5 5 5 8.5C19 16.7 12 21 12 21z" fill="#FFE082" stroke="#a06b00" stroke-width=".5"/>
+      </svg>
+    </div>
+    <div class="sparkle" style="left:12%;top:10%"></div>
+    <div class="sparkle" style="left:32%;top:6%;width:10px;height:10px"></div>
+    <div class="sparkle" style="left:86%;top:18%;width:12px;height:12px;background:linear-gradient(90deg,#fff,#fff59d)"></div>
+  </div>
+
+  <div class="card" id="mainCard">
+    <div class="header">
+      <div class="avatar">🌞</div>
+      <div class="badge">Untukmu 💛</div>
+    </div>
+    <h1>🌸 Hai Ael! 🌸</h1>
+    <!-- three photo hearts (place images at images/ael1.jpg, images/ael2.jpg, images/ael3.jpg) -->
+    <div class="photo-hearts">
+      <svg id="photoHeart1" class="photo-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Ael photo heart 1">
+        <defs>
+          <clipPath id="heartClip1"><path d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z"/></clipPath>
+        </defs>
+        <image href="ale1.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip1)" onerror="this.href='ale1.jpg'" />
+        <path class="heart-outline" d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z" />
+      </svg>
+
+      <svg id="photoHeart2" class="photo-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Ael photo heart 2">
+        <defs>
+          <clipPath id="heartClip2"><path d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z"/></clipPath>
+        </defs>
+        <image href="ale2.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip2)" onerror="this.href='ale2.jpg'" />
+        <path class="heart-outline" d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z" />
+      </svg>
+
+      <svg id="photoHeart3" class="photo-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Ael photo heart 3">
+        <defs>
+          <clipPath id="heartClip3"><path d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z"/></clipPath>
+        </defs>
+        <image href="ale.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip3)" onerror="this.href='ale.jpg'" />
+        <path class="heart-outline" d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z" />
+      </svg>
+
+      <svg id="photoHeart4" class="photo-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Ael photo heart 4">
+        <defs>
+          <clipPath id="heartClip4"><path d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z"/></clipPath>
+        </defs>
+        <image href="ale.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip4)" onerror="this.href='ale.jpg'" />
+        <path class="heart-outline" d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z" />
+      </svg>
+
+      <svg id="photoHeart5" class="photo-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Ael photo heart 5">
+        <defs>
+          <clipPath id="heartClip5"><path d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z"/></clipPath>
+        </defs>
+        <image href="ale.jpg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip5)" onerror="this.href='ale.jpg'" />
+        <path class="heart-outline" d="M50 88c-1 0-28-18-36-30-9-13-2-29 10-34 11-4 22 3 26 9 4-6 15-13 26-9 12 5 19 21 10 34-8 12-35 30-36 30z" />
+      </svg>
+    </div>
+    <p>Jujur aku bingung mau ngomong langsung... intinya, semangat ya buat hari hari kamu kedepannya, aku percaya kamu pasti bisa ngelewatin hari berat kamu, tapi hari ini kamu uda semangat belum </p>
+    <div class="btns">
+      <button id="yesBtn" onclick="terima()">SEMANGAT!💕</button>
+      <button id="noBtn" onmouseover="kabur()" onclick="kabur()">Belum😜</button>
+    </div>
+  </div>
+
+  <script>
+    function kabur() {
+      const noBtn = document.getElementById('noBtn');
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    function terima() {
+      document.getElementById('mainCard').innerHTML = `
+        <h1>Yaaay! 🥰✨</h1>
+        <p>If things feel a little heavy right now, it's okay to take your time. You don't have to have everything figured out all at once. Give yourself some time to rest, heal, and find the little things that make you smile again.
+
+Whatever happens next, I hope you know that better days are waiting for you. Keep going, keep being yourself, and don't forget that you've made it this far for a reason.
+
+Take care of yourself, okay?
+You’ve got this. 🤍 🎉</p>
+      `;
+    }
+
+    // heart boom: create small heart particles that fly outward
+    (function(){
+      const svgs = document.querySelectorAll('.photo-heart');
+      if(!svgs || svgs.length === 0) return;
+
+      svgs.forEach(svg=>{
+        svg.addEventListener('click', function(e){
+          // pulse this svg
+          svg.classList.remove('pulse');
+          void svg.offsetWidth;
+          svg.classList.add('pulse');
+          createParticles(e.clientX, e.clientY);
+        });
+      });
+
+      function createParticles(x, y){
+        const count = 28;
+        for(let i=0;i<count;i++){
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.position = 'fixed';
+          p.style.left = x + 'px';
+          p.style.top = y + 'px';
+          p.style.pointerEvents = 'none';
+          p.style.zIndex = 9999;
+          p.innerHTML = '❤';
+          // random color in the yellow/pastel/pink range but not identical to background
+          const colors = ['#FFCDD2','#F8BBD0','#FFF59D','#FFD54F','#FFE082','#FFF176'];
+          p.style.color = colors[Math.floor(Math.random()*colors.length)];
+          p.style.fontSize = (8 + Math.random()*18) + 'px';
+          document.body.appendChild(p);
+
+          // random velocity biased upwards
+          const angle = -Math.PI/2 + (Math.random()-0.5)*Math.PI/1.6; // mostly upwards
+          const speed = 80 + Math.random()*220;
+          const vx = Math.cos(angle)*speed;
+          const vy = Math.sin(angle)*speed;
+          const rotation = (Math.random()-0.5)*720;
+          const lifetime = 900 + Math.random()*900;
+          const start = performance.now();
+
+          (function animateParticle(){
+            const t = performance.now() - start;
+            const progress = t / lifetime;
+            if(progress >= 1){
+              p.remove();
+              return;
+            }
+            const dx = vx * progress;
+            const dy = vy * progress + 0.5 * 60 * progress * progress; // light gravity
+            p.style.transform = `translate(${dx}px, ${dy}px) rotate(${rotation * progress}deg)`;
+            p.style.opacity = String(1 - progress);
+            requestAnimationFrame(animateParticle);
+          })();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
